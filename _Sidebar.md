@@ -7,4 +7,4 @@
 * [[Device SDK Basics|Device-SDK-Basics]]
 * [[Existing Support|Existing-Device-SDK-Support]]
 * [[Using It|Using-the-Device-SDK]]
-* [[Building a Custom Device Integration|Device-SDK-Building-a-Custom-Device-Integration]]
+* [[Building a Custom Device Integration|Building-a-Custom-Device-Integration]]
