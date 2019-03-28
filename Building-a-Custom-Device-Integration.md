@@ -45,7 +45,7 @@ func (d *darwin) OpenConfig() bool {
 }
 ```
 
-The gnmi package in the provider/ directory has a handy function, PollForever, that takes a context, a GNMI client, a polling interval, an error channel, and a function that returns a slice of gNMI SetRequests to give to the gNMI client. It will run this function at the specified polling interval forever, or until its context says it’s done. If it encounters an error, it will put the error on the error channel provided. So our Run method is simple:
+The gnmi package in the provider/ directory has a handy function, PollForever, that takes a context, a GNMI client, a polling interval, an error channel, and a function that returns a slice of gNMI SetRequests to give to the gNMI client. It will run this function at the specified polling interval forever, or until its context says it’s done. If it encounters an error, it will put the error on the error channel provided. So our `Run` method is simple:
 
 ```
 func (d *darwin) Run(ctx context.Context) error {
