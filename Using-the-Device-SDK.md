@@ -22,9 +22,9 @@ Usage of ./Collector:
     ...
 ```
 
-For example, to collect SNMP data from a device abc123 with community string public:
+For example, to collect SNMP data from a device abc123 with community string `public`:
 
-`$ ./Collector -device snmp -deviceoption address=abc123 -deviceoption community=public`
+`$ ./Collector -device snmp -deviceoption address=abc123 -deviceoption c=public`
 
 abc123 should show up in the CloudVision Device Inventory and in the Topology view. You can use Telemetry Browser to see the updates it’s streaming.
 
