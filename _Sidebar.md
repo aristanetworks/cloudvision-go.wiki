@@ -4,5 +4,7 @@
 
 ## CloudVision Device SDK
 * [[Introduction|Device-SDK-Introduction]]
-* [[Running the Collector|Running-the-Collector]]
-* [[Building a Custom Device Provider|Building-a-Custom-Device-Provider]]
+* [[Device SDK Basics|Device-SDK-Basics]]
+* [[Existing Support|Device-SDK-Existing-Support]]
+* [[Using It|Device-SDK-Using-It]]
+* [[Building a Custom Device Integration|Device-SDK-Building-a-Custom-Device-Integration]]
