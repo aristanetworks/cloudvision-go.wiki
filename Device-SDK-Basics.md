@@ -10,12 +10,14 @@ For example, our SNMP provider implements GNMIProvider. It polls a target device
 # Device
 A device describes how the Collector should interact with a target device: How to reach it, which providers to use, and so on. A device may model some specific target device type, specifying multiple providers that extract different sorts of data from the device using SNMP and its native CLI, say, or it may be a single-purpose device, which pulls data using just one protocol from any device that supports the protocol.
 
+[[/images/cloudvision-go-device.png|Device model]]
 # Device Inventory
 An Inventory is a list of active devices whose data we wish to stream to CloudVision.
 
 # Manager
 A manager describes a device that manages a collection of target devices. Sometimes the best way to pull target device data is to do so using the API of a management system. For these cases we have managers. A Manager is instantiated with a device inventory, and adds and removes devices from the inventory as appropriate.
 
+[[/images/cloudvision-go-manager.png|Manager model]]
 # Collector
 Tying these interfaces together is a binary called Collector. It sits between the target device and CloudVision. The Collector is configured with a set of devices or a manager. The providers specified by the device or manager stream gNMI updates and the Collector sends them on to CloudVision.
 
