@@ -1,0 +1,3 @@
+The CloudVision Device SDK makes it possible to integrate any device with CloudVision. Devices integrated through the SDK are first-class streaming telemetry devices and CloudVision runs their data run through the same real-time analytics pipeline as EOS devices. The SDK is built on the same infrastructure we use for telemetry in EOS. It can work directly with target devices as well as through management systems.
+
+This wiki describes how the SDK works and how to use it.
