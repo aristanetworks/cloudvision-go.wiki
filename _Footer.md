@@ -1,1 +1,1 @@
-Have a question or comment? Found a typo? Open an [issue](https://github.com/aristanetworks/cloudvision-go/issues)!
+_Have a question or comment? Found a typo? Open an [issue](https://github.com/aristanetworks/cloudvision-go/issues)!_
