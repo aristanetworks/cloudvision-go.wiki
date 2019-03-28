@@ -34,11 +34,11 @@ Alternatively, the Collector may be run with multiple devices simultaneously by 
 -  Device: snmp
    Options:
       address: <address>
-      community: <community>
+      c: <community>
 -  Device: snmp
    Options:
       address: <address2>
-      community: <community2>
+      c: <community2>
 -  Device: openconfig
    Options:
       address: <address3>
