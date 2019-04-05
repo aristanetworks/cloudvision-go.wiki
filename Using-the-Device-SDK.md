@@ -48,7 +48,7 @@ Alternatively, the Collector may be run with multiple devices simultaneously by 
 # Mock mode
 The Collector also contains a mocking tool that checks whether a given device type, pointed at a specific target device, supports some feature of interest. For example, it can check whether a set of devices (specified here in a config file) will produce system and interfaces data:
 
-`$ ./Collector -mock -configFile <path-to-file> -mockFeature interfaces=interfaces/interface -mockFeature system=/system/state`
+`$ ./Collector -mock -configFile <path-to-file> -mockFeature interfaces=interfaces/interface -mockFeature system=/system/state -mockFeature lldp=/lldp`
 
 If the features are supported, the output will look like:
 
@@ -56,6 +56,7 @@ If the features are supported, the output will look like:
 All features are supported by all devices:
     system        supported
     interfaces    supported
+    lldp          supported
 ```
 
 If not, there will be more reading to do:
@@ -65,7 +66,9 @@ Some features are not supported by some devices:
 Device ABC123SERIAL {device: snmp, deviceoption: address=abc123, deviceoption: community=public}
     interfaces    unsupported
     system        supported
+    lldp          unsupported
 Device XYZ789SERIAL {device: snmp, deviceoption: address=xyz789, deviceoption: community=public}
     interfaces    supported
     system        unsupported
+    lldp          supported
 ```
