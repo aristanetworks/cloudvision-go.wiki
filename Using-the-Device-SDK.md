@@ -48,7 +48,7 @@ Alternatively, the Collector may be run with multiple devices simultaneously by 
 # Mock mode
 The Collector also contains a mocking tool that checks whether a given device type, pointed at a specific target device, supports some feature of interest. For example, it can check whether a set of devices (specified here in a config file) will produce system and interfaces data:
 
-`$ ./Collector -mock -configFile <path-to-file> -mockFeature interfaces=interfaces/interface -mockFeature system=/system/state -mockFeature lldp=/lldp`
+`$ ./Collector -mock -configFile <path-to-file> -mockFeature interfaces=/interfaces/interface -mockFeature system=/system/state -mockFeature lldp=/lldp`
 
 If the features are supported, the output will look like:
 
