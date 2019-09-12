@@ -8,7 +8,7 @@ A provider streams out modeled data for a given target device. It knows how to i
 For example, our SNMP provider implements GNMIProvider. It polls a target device that supports some relevant set of SNMP MIBs, translates that polled data to OpenConfig data, and streams out gNMI updates. CloudVision itself will never know that the data came from an SNMP poll; it shows up as good old OpenConfig.
 
 # Device
-A device describes how the Collector should interact with a target device: How to reach it, which providers to use, and so on. A device may model some specific target device type, specifying multiple providers that extract different sorts of data from the device using SNMP and its native CLI, say, or it may be a single-purpose device, which pulls data using just one protocol from any device that supports the protocol.
+A device describes how to interact with a target device: How to reach it, which providers to use, and so on. A device may model some specific target device type, specifying multiple providers that extract different sorts of data from the device using SNMP and its native CLI, say, or it may be a single-purpose device, which pulls data using just one protocol from any device that supports the protocol.
 
 [[/images/cloudvision-go-device.png|Device model]]
 # Device Inventory
