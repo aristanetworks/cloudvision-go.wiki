@@ -1,10 +1,8 @@
-To run the Collector, either download the latest binary from arista.com or build it directly from the source. Also available on arista.com are the GNMIAdapter binary and the set of OpenConfig YANG models which define the supported output types and paths.
+To run the Collector, either use the installed binary on CVP or build it directly from the source. The GNMIAdapter binary and its set of supported YANG modules are installed on CVP as well. Note that the CloudVision Device SDK is supported only on CVP versions 2019.1 and later.
 
 The GNMIAdapter sits between the Collector and CloudVision and does type-checking and translation. Tell the GNMIAdapter where to stream to with the `-ingestgrpcurl` option. Pass a path to a directory containing the YANG modules with the `-yangroot` option. The `-yangmodule` option allows users to tell the GNMIAdapter to use only certain modules. Configure authentication with the `-ingestauth` option.
 
 `$ ./GNMIAdapter -ingestauth=key,<aeris-ingest-key> -ingestgrpcurl=<cvp-address>:9910 -yangroot <path-to-modules>`
-
-(Note: This can be run on CVP without authentication on port 9900, or from anywhere with certificates using port 9910.)
 
 Specify a device to use with the -device option. A manager is also a device, so `-device` will also accept a manager. Options specific to a given device are passed with the option `-deviceoption <option>=<value>`, and you can see which options a device needs by specifying it and `-help`, e.g.,
 
