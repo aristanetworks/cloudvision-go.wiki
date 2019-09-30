@@ -260,7 +260,8 @@ And that’s it! To check that the device is registered, rebuild the Collector a
 `$ ./Collector -help`
 
 The darwin device name should show up as an available device in the -device option’s help string.
-Running the Collector
+
+# Running the Collector
 To run this device, first download the GNMIAdapter and the supported YANG models from arista.com and run the GNMIAdapter:
 
 `$ ./GNMIAdapter -ingestauth=none -ingestgrpcurl=<cvp-address>:9900 -yangmodules <path-to-modules> &`
