@@ -1,6 +1,6 @@
 ## Overview
 * [[Introduction|Home]]
-* [[CloudVision Architecture|CloudVision-Architecture]]
+* [[CloudVision Overview|CloudVision-Overview]]
 
 ## CloudVision Device SDK
 * [[Introduction|Device-SDK-Introduction]]
