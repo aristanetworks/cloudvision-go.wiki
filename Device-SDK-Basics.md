@@ -1,4 +1,4 @@
-The SDK is based on the OpenConfig data model. CloudVision’s support for OpenConfig-modeled data means that integrating a new device type is largely a matter of translating that device’s data to OpenConfig, and in practice the SDK is largely a translation layer.
+The SDK is based on the OpenConfig data model. CloudVision’s support for OpenConfig-modeled data means that integrating a new device type is largely a matter of translating that device’s data to OpenConfig, and that the SDK is therefore mostly a translation layer.
 
 This translation layer is organized as a set of Go interfaces representing a device and its APIs. There are also some implementations of these interfaces, as well as a couple of binaries that instantiate, administer, and multiplex these devices.
 
