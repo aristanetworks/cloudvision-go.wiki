@@ -1,4 +1,4 @@
-Most network devices make it possible to extract some data from them via SNMP. SNMP is therefore a great way to bring third-party device data into CloudVision. So we built a system for translating SNMP data to the OpenConfig-modeled data that CloudVision can use. The system can perform certain translations already, and is designed to make it simple to add new translation.
+Most network devices make it possible to extract some data from them via SNMP. SNMP is therefore a great way to bring third-party device data into CloudVision. So we built a system for translating SNMP data to the OpenConfig-modeled data that CloudVision can use. The system can perform certain translations already, and is designed to make it simple to add new translations.
 
 The translator contains three parts, split into three Go packages.
 
@@ -7,7 +7,7 @@ The `snmpoc` package provides a `Translator` type that translates from SNMP data
 
 The mappings, included in `mappings.go`, leverage SNMP's tabular structure by implementing standard conversions for a whole table, with the mapping logic for a given OID to corresponding OpenConfig path typically comprising just a line or so of code.
 
-A given OpenConfig path may also have an ordered list of mappings. In practice we've found that since different devices support different MIBs (e.g., LLDP-MIB vs. LLDP-V2-MIB), and MIBs implementations are often different from device to device, we may need to cycle through a series of mappings until hitting on one that works.
+A given OpenConfig path may also have an ordered list of mappings. In practice we've found that since different devices support different MIBs (e.g., LLDP-MIB vs. LLDP-V2-MIB), and MIB implementations are often different from device to device, we may need to cycle through a series of mappings until hitting on one that works.
 
 # pdu
 The `pdu` package implements a queryable store for SNMP data. It allows users to add SNMP data units (PDUs) and then query for that data in flexible ways, such as by index value.
