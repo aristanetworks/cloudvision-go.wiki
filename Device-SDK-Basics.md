@@ -21,5 +21,11 @@ A manager describes a device that manages a collection of target devices. Someti
 # Collector
 Tying these interfaces together is a binary called Collector. It sits between the target device and CloudVision. The Collector is configured with a set of devices or a manager. The providers specified by the device or manager stream gNMI updates and the Collector sends them on to CloudVision.
 
+# Device Metadata
+The Collector streams out its devices’ data via a gNMI interface. The device metadata (device identity, liveness information, Collector software version number, etc.) is transmitted in one of two ways. In metadata protocol version 1 (the default), this information is sent using the [gRPC metadata](https://grpc.io/docs/what-is-grpc/core-concepts/#metadata) functionality. In protocol version 2, the metadata is itself defined using a YANG model and sent using the usual gNMI updates.
+
 # GNMIAdapter
-The Collector streams out its devices’ data via a gNMI interface. These gNMI updates actually go to a binary called GNMIAdapter, which performs type-checking on incoming updates according to its supported OpenConfig models and then translates updates to CloudVision’s native streaming data format. This adapter layer could conceivably go away if CloudVision added native gNMI support.
+The gNMI updates sent by the collector go to a binary called GNMIAdapter, which performs type-checking on incoming updates according to its supported OpenConfig models and then translates updates to CloudVision’s native streaming data format. The collector supports only the metadata protocol version 1. The GNMIAdapter is likely to be deprecated in the near future and will be replaced by the CloudVision gNMI service (see below).
+
+# CloudVision gNMI Service
+The CloudVision gNMI Service (not yet released) will soon replace the collector binary and will offer a more comprehensive gNMI interface for accessing the data held in CloudVision. It will only support the metadata protocol version 2.
