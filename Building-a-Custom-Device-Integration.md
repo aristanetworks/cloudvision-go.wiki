@@ -8,6 +8,7 @@ type GNMIProvider interface {
     Provider
     InitGNMI(client gnmi.GNMIClient)
     OpenConfig() bool
+    Origin() string
 }
 ```
 
@@ -42,6 +43,14 @@ We’ll set `OpenConfig()` to always return true, indicating that this provider 
 ```
 func (d *darwin) OpenConfig() bool {
     return true
+}
+```
+
+Let's have the `Origin()` function always return `"openconfig"`. This function should return the [origin](https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md#222-paths) of the YANG model being used. Valid values are `"openconfig"` and `"arista`". This origin is automatically set for all gNMI requests sent out by the Collector. In case a provider needs to emit updates for two or models with different origins, it can also override this value by explicitly setting the origin value in the gNMI SetRequest.
+
+```
+func (d *darwin) Origin() string {
+    return "openconfig"
 }
 ```
 
