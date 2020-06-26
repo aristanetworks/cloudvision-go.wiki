@@ -4,6 +4,8 @@ The GNMIAdapter sits between the Collector and CloudVision and does type-checkin
 
 `$ ./GNMIAdapter -ingestauth=key,<aeris-ingest-key> -ingestgrpcurl=<cvp-address>:9910 -yangroot <path-to-modules>`
 
+Running the GNMIAdapter is not necessary if your version of CloudVision includes support for the gNMI service.
+
 Specify a device to use with the -device option. A manager is also a device, so `-device` will also accept a manager. Options specific to a given device are passed with the option `-deviceoption <option>=<value>`, and you can see which options a device needs by specifying it and `-help`, e.g.,
 
 ```
@@ -44,6 +46,10 @@ Alternatively, the Collector may be run with multiple devices simultaneously by 
       address: <address3>
       username: <username>
 ```
+
+When streaming directly to CloudVision gNMI service, specify the use of metadata protocol version 2 and the service address as below.
+
+`-protoversion=v2 -gNMIServerAddr=<server IP:port>`
 
 # Mock mode
 The Collector also contains a mocking tool that checks whether a given device type, pointed at a specific target device, supports some feature of interest. For example, it can check whether a set of devices (specified here in a config file) will produce system and interface data:
