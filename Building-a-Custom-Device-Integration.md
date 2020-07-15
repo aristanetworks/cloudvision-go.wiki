@@ -235,7 +235,7 @@ func (d *darwin) Type() string {
 }
 ```
 
-The last method `IPAddr()` should return the management IP address of the device as a string, if known. Again, we use the MacOS command line utilities to find it.
+The last method, `IPAddr()`, should return the management IP address of the device as a string, if known. Again, we use the MacOS command line utilities to find it.
 
 ```
 func (d *darwin) IPAddr() string {
