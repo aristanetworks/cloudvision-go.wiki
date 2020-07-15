@@ -175,6 +175,8 @@ type Device interface {
     Alive() (bool, error)
     DeviceID() (string, error)
     Providers() ([]provider.Provider, error)
+    Type() string
+    IPAddr() string
 }
 ```
 
@@ -203,7 +205,7 @@ func (d *darwin) Providers() ([]provider.Provider, error) {
 }
 ```
 
-The only non-trivial device method is `DeviceID()`, which has to get the MacBook’s serial number using the `system_profiler` command:
+The `DeviceID()` method is a little more involved since it has to get the MacBook’s serial number using the `system_profiler` command:
 
 ```
 func (d *darwin) DeviceID() (string, error) {
@@ -222,6 +224,26 @@ func (d *darwin) DeviceID() (string, error) {
     }
     d.deviceID = strings.TrimSuffix(string(out), "\n")
     return d.deviceID, nil
+}
+```
+
+The `Type()` method is required to return a string representing a device type defined in the device metadata model. We can return the empty string to let the Collector use a default value for our device.
+
+```
+func (d *darwin) Type() string {
+    return ""
+}
+```
+
+The last method `IPAddr()` should return the management IP address of the device as a string, if known. Again, we use the MacOS command line utilities to find it.
+
+```
+func (d *darwin) IPAddr() string {
+    // we recompute this every time since it can potentially change.
+    shCmd := `ifconfig $(route -n get 0.0.0.0 2>/dev/null | awk '/interface: / {print $2}') | ` +
+        `grep "inet " | grep -v 127.0.0.1 | awk '{print $2}'`
+    out, _ := exec.Command("/bin/sh", "-c", shCmd).Output()
+    return strings.TrimSpace(string(out))
 }
 ```
 
